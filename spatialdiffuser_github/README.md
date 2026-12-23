@@ -1,3 +1,5 @@
+# README
+
 # SpatialDiffuser
 
 Source code of **SpatialDiffuser**: reconstructing spatial information of dissociated single-cell transcriptomes with Laplacian positional embeddings and conditional diffusion models.
@@ -8,17 +10,17 @@ SpatialDiffuser reconstructs the spatial coordinates of dissociated single-cell 
 
 ## Requirements
 
-- python --- 3.11
-- torch --- 2.1.0
-- numpy --- 1.24.4
-- pandas --- 2.2.3
-- scikit-learn --- 1.9.0
-- scanpy --- 1.11.5
-- scipy --- 1.13.1
-- tqdm --- 4.66.1
-- einops --- 0.8.0
-- timm --- 1.0.11
-- matplotlib --- 3.x
+- python — 3.11
+- torch — 2.1.0
+- numpy — 1.24.4
+- pandas — 2.2.3
+- scikit-learn — 1.9.0
+- scanpy — 1.11.5
+- scipy — 1.13.1
+- tqdm — 4.66.1
+- einops — 0.8.0
+- timm — 1.0.11
+- matplotlib — 3.x
 
 Install with:
 
@@ -27,30 +29,20 @@ pip install -r requirements.txt
 ```
 
 > `ray` is only required by `cdiff_train.py` (an unused helper); it is not needed to run `main.py`.
+> 
 
 ## Data
 
-Datasets and trained model weights are **not included in this repository** due to file size.
+The datasets are **not included in this repository** due to file size.
 
 ### Mouse embryo SeqFISH dataset
 
 The example in `main.py` uses the mouse-embryo SeqFISH dataset from Lohoff et al., *Nature Biotechnology* (2022), available from the original publication. Prepare two CSV files in the repository root (or pass custom paths via `--counts` and `--metadata`):
 
-- `counts.csv` --- cell-by-gene count matrix, with cell barcodes as rows and gene symbols as columns (first row = gene names, first column = cell IDs).
-- `metadata.csv` --- per-cell metadata indexed by the same cell IDs, containing `embryo`, `z` (section index), `x_global` / `y_global` (coordinates), and `celltype_mapped_refined` (cell-type annotation).
+- `counts.csv` — cell-by-gene count matrix, with cell barcodes as rows and gene symbols as columns (first row = gene names, first column = cell IDs).
+- `metadata.csv` — per-cell metadata indexed by the same cell IDs, containing `embryo`, `z` (section index), `x_global` / `y_global` (coordinates), and `celltype_mapped_refined` (cell-type annotation).
 
 Other datasets used in the paper (DLPFC Visium, MTG MERFISH/SMART-seq, scDLPFC) are publicly available from their original publications; the same `scd()` interface applies after converting them into `AnnData` objects with `.obsm["spatial"]` for the reference section.
-
-### Pretrained weights
-
-`main.py` trains the encoder and decoder from scratch and saves `best_encoder.pkl` and `best_decoder.pkl` in the working directory.
-
-`infer_only.py` performs inference from pretrained checkpoints and expects:
-
-- `best_encoder_embryo2_260524.pkl`
-- `best_decoder_embryo2_260524.pkl`
-
-Place these files alongside `infer_only.py` (contact the authors if you need a copy), or run `main.py` to train your own.
 
 ## Usage
 
@@ -78,18 +70,12 @@ python main.py --enc-epoch 5 --dec-epoch 5 --finetune-epochs 2 --sample-steps 50
 
 The device is selected automatically: `cuda` if a GPU is available, otherwise `cpu`. Run `python main.py --help` for the full list of options.
 
-Inference only (requires pretrained checkpoints and the data files):
-
-```bash
-python infer_only.py
-```
-
 ## Package layout
 
 | File | Role |
 | --- | --- |
 | `main.py` | command-line entry point for training and evaluation |
-| `infer_only.py` | inference from pretrained checkpoints |
+| `infer_only.py` | inference-only script |
 | `spatialdiffuser.py` | main `scd()` training + inference pipeline |
 | `dual_head_transformer.py` | shared encoder (dual-head Transformer) |
 | `cdiff_model.py` | conditional diffusion decoder (`DiT_cdiff`) |
@@ -107,4 +93,4 @@ If you use this code, please cite the SpatialDiffuser manuscript (in preparation
 
 ## License
 
-Released under the MIT License. See [LICENSE](LICENSE).
+Released under the MIT License. See LICENSE.
